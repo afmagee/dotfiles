@@ -130,15 +130,21 @@ make() {
   fi
 }
 
-eval "$($HOME/.local/bin/mise activate zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
-. $HOME/git-repos/z/z.sh
+# z
+[[ -r "$HOME/git-repos/z/z.sh" ]] && . "$HOME/git-repos/z/z.sh"
 
-# Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+# fzf shell integration
+if (( $+commands[fzf] )) && fzf --zsh >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 
-source $HOME/git-repos/fzf-tab-completion/zsh/fzf-zsh-completion.sh
-bindkey '^I' fzf_completion
+# fzf-tab-completion
+if (( $+commands[fzf] )) && [[ -r "$HOME/git-repos/fzf-tab-completion/zsh/fzf-zsh-completion.sh" ]]; then
+  source "$HOME/git-repos/fzf-tab-completion/zsh/fzf-zsh-completion.sh"
+  (( $+widgets[fzf_completion] )) && bindkey '^I' fzf_completion
+fi
 
 # https://matsen.fredhutch.org/general/2025/10/30/agentic-coding-principles.html
 cpth () {
