@@ -158,3 +158,8 @@ cpth () {
 }
 
 export CLAUDE_CODE_OAUTH_TOKEN=$(security find-generic-password -a "$USER" -s "claude-code-oauth-token" -w)
+
+if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]] && command -v security >/dev/null 2>&1; then
+    token=$(security find-generic-password -a "$USER" -s "claude-code-oauth-token" -w 2>/dev/null)
+    [[ -n "$token" ]] && export CLAUDE_CODE_OAUTH_TOKEN="$token"
+fi
