@@ -1,0 +1,52 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[push]
+	autoSetupRemote = true
+[core]
+	editor = vi
+	excludesFile = ~/.gitignore
+	pager = delta
+########
+# Experiments
+# Mostly from https://jvns.ca/blog/2024/02/16/popular-git-config-options/#fsckobjects-avoid-data-corruption
+########
+[merge]
+	conflictStyle = zdiff3
+# See also https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
+[diff]
+	algorithm = histogram
+	colorMoved = zebra
+	colorMovedWS = allow-indentation-change
+	colorWords = true
+	wordRegex = \\w+|.
+# See also https://difftastic.wilfred.me.uk/
+#	external = difft
+[help]
+	autocorrect = prompt
+[transfer]
+	fsckobjects = true
+[fetch]
+	fsckobjects = true
+[receive]
+	fsckobjects = true
+
+########
+# End experiments
+########
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = true
+
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[rerere]
+	enabled = true
+	autoupdate = true
