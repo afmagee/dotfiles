@@ -5,6 +5,11 @@
 1. Clone this repo to `~/dotfiles`
 2. `sh ~/dotfiles/install.sh`
 
+Or, for devcontainer use, add this to your `.devcontainer/devcontainer.json`
+```
+"postCreateCommand": "git clone https://github.com/afmagee/dotfiles ~/dotfiles && ~/dotfiles/install.sh"
+```
+
 ## Disclaimer
 
 I make no guarantees that this works for anyone but me. There are likely many landmines in strong assumptions about what tools one has installed.
