@@ -1,0 +1,23 @@
+# Things that can get annoying
+mise.toml
+mise.local.toml
+.mise.toml
+.mise.local.toml
+scratch/
+**/copilot-instructions.md
+CLAUDE*
+.claude/*
+.devcontainer/*
+.DS_Store                                                                                                                                     
+# Secrets and such
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+.env
+.env.*
+!.env.example
+**/.aws/credentials
+**/.ssh/known_hosts
+*_history
