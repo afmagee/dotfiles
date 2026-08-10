@@ -1,8 +1,7 @@
 # Things that can get annoying
-mise.toml
+.devcontainer/devtontainer-lock.json
 mise.local.toml
-.mise.toml
-.mise.local.toml
+mise.*.local.toml
 scratch/
 **/copilot-instructions.md
 CLAUDE*
