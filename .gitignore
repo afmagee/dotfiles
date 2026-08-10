@@ -1,5 +1,5 @@
 # Things that can get annoying
-.devcontainer/devtontainer-lock.json
+.devcontainer/devcontainer-lock.json
 mise.local.toml
 mise.*.local.toml
 scratch/
