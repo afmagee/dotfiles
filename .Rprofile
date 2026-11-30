@@ -38,7 +38,9 @@ if (interactive() && Sys.getenv("RSTUDIO") == "") {
 # setHook(packageEvent("grDevices", "onLoad"),function(...) grDevices::X11.options(type='cairo'))
 # options(device='x11')
 
-options(repos = c(CRAN = "https://mirror.accum.se/mirror/CRAN/"))
+if (Sys.info()[["sysname"]] == "Darwin") {
+    options(repos = c(CRAN = "https://mirror.accum.se/mirror/CRAN/"))
+}
 
 if (interactive()) {
     message(">>> Sourced ~/.Rprofile. <<<")
